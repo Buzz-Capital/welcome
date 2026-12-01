@@ -378,6 +378,27 @@ html {
   }
 }
 
+@keyframes launch-offer-tick {
+  from {
+    opacity: 0.45;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.launch-offer-second {
+  animation: launch-offer-tick 250ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launch-offer-second {
+    animation: none;
+  }
+}
+
 .welcome-marquee-track {
   animation: welcome-marquee 45s linear infinite;
 }
