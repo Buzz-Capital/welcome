@@ -435,14 +435,18 @@ html {
 .comparison-print-root[data-highlighted-plan="nomad"] [data-plan-id="flex"],
 .comparison-print-root[data-highlighted-plan="nomad"] [data-plan-id="work-bar"],
 .comparison-print-root[data-highlighted-plan="open-space"] [data-plan-id="open-space"],
-.comparison-print-root[data-highlighted-plan="private-office"] [data-plan-id="private-office"] {
+.comparison-print-root[data-highlighted-plan="private-office"] [data-plan-id="private-office"],
+.comparison-print-root[data-highlighted-plan="private-office-plus"]
+  [data-plan-id="private-office-plus"] {
   position: relative;
   z-index: 1;
 }
 
 .comparison-print-root[data-highlighted-plan="open-space"] [data-plan-id="open-space"]::after,
 .comparison-print-root[data-highlighted-plan="private-office"]
-  [data-plan-id="private-office"]::after {
+  [data-plan-id="private-office"]::after,
+.comparison-print-root[data-highlighted-plan="private-office-plus"]
+  [data-plan-id="private-office-plus"]::after {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -565,8 +569,8 @@ html {
 
   .comparison-print-content {
     display: block !important;
-    width: 1120px !important;
-    transform: scale(0.64);
+    width: 1200px !important;
+    transform: scale(0.5973);
     transform-origin: top left;
   }
 

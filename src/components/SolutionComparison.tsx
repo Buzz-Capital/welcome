@@ -28,7 +28,6 @@ import { useTranslations } from "next-intl";
 import { Suspense, useEffect, useRef } from "react";
 
 import avantagesCseLogo from "@/assets/avantages-cse-monochrome.png";
-import chatGptBusiness from "@/assets/chatgpt-business-welcome-strasbourg.png";
 import reductionsGrandesEnseignes from "@/assets/reductions-grandes-enseignes.png";
 import welcomeCoworkingCapsuleNoire from "@/assets/welcome-coworking-capsule-noire.png";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -73,10 +72,17 @@ const PLAN_STYLES = [
   "bg-welcome-sage/[0.055]",
   "bg-welcome-gold/[0.075]",
   "bg-welcome-gold/[0.14]",
+  "bg-welcome-gold/[0.2]",
 ] as const;
 
-const PLAN_IDS = ["flex", "work-bar", "open-space", "private-office"] as const;
-const HIGHLIGHT_IDS = ["nomad", "open-space", "private-office"] as const;
+const PLAN_IDS = [
+  "flex",
+  "work-bar",
+  "open-space",
+  "private-office",
+  "private-office-plus",
+] as const;
+const HIGHLIGHT_IDS = ["nomad", "open-space", "private-office", "private-office-plus"] as const;
 
 function ComparisonHighlightSync() {
   const markerRef = useRef<HTMLSpanElement | null>(null);
@@ -141,19 +147,6 @@ function StatusMark({ cell, labels }: { cell: Cell; labels: Record<string, strin
   return (
     <span className="font-inter text-[14px] font-semibold leading-snug text-welcome-black">
       {cell.label}
-    </span>
-  );
-}
-
-function ChatGptLogo() {
-  return (
-    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0b0b0b] text-white dark:bg-white dark:text-[#0b0b0b]">
-      <svg viewBox="146 227 268 265" className="h-[22px] w-[22px]" role="img" aria-label="ChatGPT">
-        <path
-          fill="currentColor"
-          d="M249.176 323.434V298.276C249.176 296.158 249.971 294.569 251.825 293.509L302.406 264.381C309.29 260.409 317.5 258.555 325.973 258.555C357.75 258.555 377.877 283.185 377.877 309.399C377.877 311.253 377.877 313.371 377.611 315.49L325.178 284.771C322.001 282.919 318.822 282.919 315.645 284.771L249.176 323.434ZM367.283 421.415V361.301C367.283 357.592 365.694 354.945 362.516 353.092L296.048 314.43L317.763 301.982C319.617 300.925 321.206 300.925 323.058 301.982L373.639 331.112C388.205 339.586 398.003 357.592 398.003 375.069C398.003 395.195 386.087 413.733 367.283 421.412V421.415ZM233.553 368.452L211.838 355.742C209.986 354.684 209.19 353.095 209.19 350.975V292.718C209.19 264.383 230.905 242.932 260.301 242.932C271.423 242.932 281.748 246.641 290.49 253.26L238.321 283.449C235.146 285.303 233.555 287.951 233.555 291.659V368.455L233.553 368.452ZM280.292 395.462L249.176 377.985V340.913L280.292 323.436L311.407 340.913V377.985L280.292 395.462ZM300.286 475.968C289.163 475.968 278.837 472.259 270.097 465.64L322.264 435.449C325.441 433.597 327.03 430.949 327.03 427.239V350.445L349.011 363.155C350.865 364.213 351.66 365.802 351.66 367.922V426.179C351.66 454.514 329.679 475.965 300.286 475.965V475.968ZM237.525 416.915L186.944 387.785C172.378 379.31 162.582 361.305 162.582 343.827C162.582 323.436 174.763 305.164 193.563 297.485V357.861C193.563 361.571 195.154 364.217 198.33 366.071L264.535 404.467L242.82 416.915C240.967 417.972 239.377 417.972 237.525 416.915ZM234.614 460.343C204.689 460.343 182.71 437.833 182.71 410.028C182.71 407.91 182.976 405.792 183.238 403.672L235.405 433.863C238.582 435.715 241.763 435.715 244.938 433.863L311.407 395.466V420.622C311.407 422.742 310.612 424.331 308.758 425.389L258.179 454.519C251.293 458.491 243.083 460.343 234.611 460.343H234.614ZM300.286 491.854C332.329 491.854 359.073 469.082 365.167 438.892C394.825 431.211 413.892 403.406 413.892 375.073C413.892 356.535 405.948 338.529 391.648 325.552C392.972 319.991 393.766 314.43 393.766 308.87C393.766 271.003 363.048 242.666 327.562 242.666C320.413 242.666 313.528 243.723 306.644 246.109C294.725 234.457 278.307 227.042 260.301 227.042C228.258 227.042 201.513 249.815 195.42 280.004C165.761 287.685 146.694 315.49 146.694 343.824C146.694 362.362 154.638 380.368 168.938 393.344C167.613 398.906 166.819 404.467 166.819 410.027C166.819 447.894 197.538 476.231 233.024 476.231C240.172 476.231 247.058 475.173 253.943 472.788C265.859 484.441 282.278 491.854 300.286 491.854Z"
-        />
-      </svg>
     </span>
   );
 }
@@ -273,7 +266,7 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
               key={plan.name}
               data-plan-id={PLAN_IDS[index]}
               data-plan-edge="top"
-              className={`rounded-[18px] border border-welcome-black/[0.08] p-4 text-center ${PLAN_STYLES[index]}`}
+              className={`rounded-[18px] border border-welcome-black/[0.08] p-4 text-center last:col-span-2 ${PLAN_STYLES[index]}`}
             >
               <span
                 className={`inline-flex rounded-full px-2.5 py-1 font-inter text-[10px] font-semibold uppercase tracking-[0.08em] text-welcome-black ${
@@ -289,7 +282,11 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
                 {plan.price}
               </p>
               <p className="mt-1 font-inter text-[10px] leading-snug text-welcome-body/60">
-                {t(PLAN_IDS[index] === "private-office" ? "officePriceSuffix" : "priceSuffix")}
+                {t(
+                  PLAN_IDS[index].startsWith("private-office")
+                    ? "officePriceSuffix"
+                    : "priceSuffix",
+                )}
               </p>
             </article>
           ))}
@@ -306,7 +303,6 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
             <div className="space-y-3">
               {group.rows.map((row, index) => {
                 const rowIndex = groupOffsets[groupIndex] + index;
-                const isChatGpt = row.label === "ChatGPT Business";
                 const Icon = ROW_ICONS[rowIndex] ?? Coffee;
                 const isCse = row.label === t("cseModalTitle");
 
@@ -314,22 +310,16 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
                   <article
                     key={row.label}
                     className={`overflow-hidden rounded-[18px] border border-welcome-black/[0.08] bg-welcome-white ${
-                      isChatGpt || isCse ? "ring-1 ring-welcome-gold/25" : ""
+                      isCse ? "ring-1 ring-welcome-gold/25" : ""
                     }`}
                   >
                     <div
                       className={`flex items-center gap-3 border-b border-welcome-black/[0.07] px-4 py-3.5 ${
-                        isCse
-                          ? "comparison-cse-cell"
-                          : isChatGpt
-                            ? "comparison-criteria-highlight"
-                            : "comparison-criteria-header"
+                        isCse ? "comparison-cse-cell" : "comparison-criteria-header"
                       }`}
                     >
                       {isCse ? (
                         <CseLogo />
-                      ) : isChatGpt ? (
-                        <ChatGptLogo />
                       ) : (
                         <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-welcome-sage/10 text-welcome-sage">
                           <Icon
@@ -345,13 +335,6 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
                           viewLabel={t("cseView")}
                           modalTitle={t("cseModalTitle")}
                           image={reductionsGrandesEnseignes}
-                        />
-                      ) : isChatGpt ? (
-                        <PopupLabel
-                          label={`${row.label}*`}
-                          viewLabel={t("cseView")}
-                          modalTitle={t("chatGptModalTitle")}
-                          image={chatGptBusiness}
                         />
                       ) : (
                         <span className="font-inter text-[14px] font-semibold leading-snug text-welcome-black">
@@ -369,7 +352,7 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
                               ? "bottom"
                               : undefined
                           }
-                          className={`flex min-h-[82px] flex-col items-center justify-center gap-2 border-welcome-black/[0.07] px-2 py-3 text-center odd:border-r [&:nth-child(n+3)]:border-t ${PLAN_STYLES[planIndex]}`}
+                          className={`flex min-h-[82px] flex-col items-center justify-center gap-2 border-welcome-black/[0.07] px-2 py-3 text-center odd:border-r last:col-span-2 last:border-r-0 [&:nth-child(n+3)]:border-t ${PLAN_STYLES[planIndex]}`}
                         >
                           <span className="font-inter text-[9px] font-bold uppercase tracking-[0.07em] text-welcome-body/55">
                             {plans[planIndex].name}
@@ -419,10 +402,10 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
       </div>
 
       <div className="comparison-print-content hidden lg:block">
-        <div className="comparison-print-sheet max-w-full overflow-hidden rounded-[24px] border border-welcome-black/[0.08] bg-welcome-white shadow-[0_28px_80px_-48px_rgba(11,11,11,0.35)] lg:overflow-visible">
-          <div className="max-w-full overflow-x-auto overscroll-x-contain lg:overflow-visible">
-            <div className="min-w-[1120px]">
-              <div className="comparison-sticky-header grid grid-cols-[240px_repeat(4,minmax(0,1fr))] border-b border-welcome-black/[0.09] bg-welcome-white lg:sticky lg:top-[90px] lg:z-30 lg:shadow-[0_14px_28px_-22px_rgba(11,11,11,0.45)]">
+        <div className="comparison-print-sheet max-w-full overflow-hidden rounded-[24px] border border-welcome-black/[0.08] bg-welcome-white shadow-[0_28px_80px_-48px_rgba(11,11,11,0.35)] xl:overflow-visible">
+          <div className="max-w-full overflow-x-auto overscroll-x-contain xl:overflow-visible">
+            <div className="min-w-[1200px]">
+              <div className="comparison-sticky-header grid grid-cols-[240px_repeat(5,minmax(0,1fr))] border-b border-welcome-black/[0.09] bg-welcome-white lg:sticky lg:top-[90px] lg:z-30 lg:shadow-[0_14px_28px_-22px_rgba(11,11,11,0.45)]">
                 <div className="comparison-criteria-header sticky left-0 z-20 flex flex-col items-start justify-between p-6 lg:p-7">
                   <Image
                     src={welcomeCoworkingCapsuleNoire}
@@ -458,7 +441,9 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
                     </p>
                     <p className="mt-2 font-inter text-[12px] text-welcome-body/60">
                       {t(
-                        PLAN_IDS[index] === "private-office" ? "officePriceSuffix" : "priceSuffix",
+                        PLAN_IDS[index].startsWith("private-office")
+                          ? "officePriceSuffix"
+                          : "priceSuffix",
                       )}
                     </p>
                   </div>
@@ -467,40 +452,33 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
 
               {groups.map((group, groupIndex) => (
                 <section key={group.title} aria-labelledby={`group-${groupIndex}`}>
-                  <div className="grid grid-cols-[240px_repeat(4,minmax(0,1fr))] border-b border-welcome-black/[0.08] bg-welcome-black/[0.025]">
+                  <div className="grid grid-cols-[240px_repeat(5,minmax(0,1fr))] border-b border-welcome-black/[0.08] bg-welcome-black/[0.025]">
                     <h3
                       id={`group-${groupIndex}`}
-                      className="sticky left-0 z-20 col-span-5 bg-welcome-cream px-6 py-3 font-manrope text-[13px] font-bold uppercase tracking-[0.11em] text-welcome-sage lg:px-7"
+                      className="sticky left-0 z-20 col-span-6 bg-welcome-cream px-6 py-3 font-manrope text-[13px] font-bold uppercase tracking-[0.11em] text-welcome-sage lg:px-7"
                     >
                       {group.title}
                     </h3>
                   </div>
                   {group.rows.map((row, index) => {
                     const rowIndex = groupOffsets[groupIndex] + index;
-                    const isChatGpt = row.label === "ChatGPT Business";
                     const Icon = ROW_ICONS[rowIndex] ?? Coffee;
                     const isCse = row.label === t("cseModalTitle");
 
                     return (
                       <div
                         key={row.label}
-                        className={`group grid min-h-[76px] grid-cols-[240px_repeat(4,minmax(0,1fr))] border-b border-welcome-black/[0.07] last:border-b-0 ${
+                        className={`group grid min-h-[76px] grid-cols-[240px_repeat(5,minmax(0,1fr))] border-b border-welcome-black/[0.07] last:border-b-0 ${
                           isCse ? "comparison-cse-row" : ""
                         }`}
                       >
                         <div
                           className={`comparison-criteria-cell sticky left-0 z-10 flex items-center gap-3 px-6 py-4 transition-colors lg:px-7 ${
-                            isCse
-                              ? "comparison-cse-cell"
-                              : isChatGpt
-                                ? "comparison-criteria-highlight"
-                                : ""
+                            isCse ? "comparison-cse-cell" : ""
                           }`}
                         >
                           {isCse ? (
                             <CseLogo />
-                          ) : isChatGpt ? (
-                            <ChatGptLogo />
                           ) : (
                             <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-welcome-sage/10 text-welcome-sage">
                               <Icon
@@ -516,13 +494,6 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
                               viewLabel={t("cseView")}
                               modalTitle={t("cseModalTitle")}
                               image={reductionsGrandesEnseignes}
-                            />
-                          ) : isChatGpt ? (
-                            <PopupLabel
-                              label={`${row.label}*`}
-                              viewLabel={t("cseView")}
-                              modalTitle={t("chatGptModalTitle")}
-                              image={chatGptBusiness}
                             />
                           ) : (
                             <span className="font-inter text-[14px] font-semibold leading-snug text-welcome-black">

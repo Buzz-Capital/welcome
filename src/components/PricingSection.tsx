@@ -120,9 +120,6 @@ export function PricingSection() {
             );
           })}
         </div>
-        <p className="mt-5 text-right font-inter text-[13px] text-welcome-body">
-          {t("commitmentNote")}
-        </p>
       </div>
     </section>
   );

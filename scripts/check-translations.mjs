@@ -69,21 +69,30 @@ const messages = Object.fromEntries(
 );
 const expectedCommercialContent = {
   fr: {
-    comparisonDescription: "Flex, Flex+, Open Space et Bureau privatif",
+    comparisonDescription: "Flex, Flex+, Open Space, Bureau privatif et Bureau privatif+",
     secondPlan: ["Nomade", "Flex+", "90 €"],
-    flexHours: "lun. à ven. 8h-18h",
+    planPrices: ["45 €", "90 €", "150 / 250 €", "450 €", "600 €"],
+    flexHours: "lun. à ven. 8h–19h",
+    privateOfficeHours: "24h/24, 7j/7",
+    meetingPlus: "20 h / mois offertes",
     nomadPlans: "Flex ou Flex+",
   },
   en: {
-    comparisonDescription: "Flex, Flex+, Open Space and Private Office",
+    comparisonDescription: "Flex, Flex+, Open Space, Private Office and Private Office+",
     secondPlan: ["Nomad", "Flex+", "€90"],
-    flexHours: "Mon–Fri, 8 am–6 pm",
+    planPrices: ["€45", "€90", "€150 / €250", "€450", "€600"],
+    flexHours: "Mon–Fri, 8 am–7 pm",
+    privateOfficeHours: "24/7",
+    meetingPlus: "20 hours free / month",
     nomadPlans: "Flex or Flex+",
   },
   de: {
-    comparisonDescription: "Flex, Flex+, Open Space und privates Büro",
+    comparisonDescription: "Flex, Flex+, Open Space, privates Büro und privates Büro+",
     secondPlan: ["Nomade", "Flex+", "90 €"],
-    flexHours: "Mo.–Fr., 8–18 Uhr",
+    planPrices: ["45 €", "90 €", "150 / 250 €", "450 €", "600 €"],
+    flexHours: "Mo.–Fr., 8–19 Uhr",
+    privateOfficeHours: "24/7",
+    meetingPlus: "20 Std. / Monat inklusive",
     nomadPlans: "Flex oder Flex+",
   },
 };
@@ -100,10 +109,40 @@ for (const locale of LOCALES) {
   if (actualPlan.join("\0") !== expected.secondPlan.join("\0")) {
     errors.push(`${locale}: la formule Flex+ du comparatif diverge`);
   }
-  for (const cellIndex of [0, 1]) {
+  if (
+    catalogue.comparisonTable.plans.map((item) => item.price).join("\0") !==
+    expected.planPrices.join("\0")
+  ) {
+    errors.push(`${locale}: les prix du comparatif divergent`);
+  }
+  if (
+    catalogue.comparisonTable.groups.some((group) =>
+      group.rows.some((row) => row.cells.length !== 5),
+    )
+  ) {
+    errors.push(`${locale}: le comparatif ne comporte pas cinq colonnes partout`);
+  }
+  for (const cellIndex of [0, 1, 2]) {
     if (catalogue.comparisonTable.groups[0].rows[2].cells[cellIndex].label !== expected.flexHours) {
-      errors.push(`${locale}: les horaires Flex/Flex+ du comparatif divergent`);
+      errors.push(`${locale}: les horaires Flex/Flex+/Open Space du comparatif divergent`);
     }
+  }
+  for (const cellIndex of [3, 4]) {
+    if (
+      catalogue.comparisonTable.groups[0].rows[2].cells[cellIndex].label !==
+      expected.privateOfficeHours
+    ) {
+      errors.push(`${locale}: les horaires des bureaux privatifs divergent`);
+    }
+  }
+  if (catalogue.comparisonTable.groups[1].rows[3].cells[4].label !== expected.meetingPlus) {
+    errors.push(`${locale}: le quota de salle de réunion du Bureau privatif+ diverge`);
+  }
+  if (catalogue.comparisonTable.groups[2].rows[4].cells[4].label !== "PRINT50") {
+    errors.push(`${locale}: le forfait impression du Bureau privatif+ diverge`);
+  }
+  if (catalogue.comparisonTable.groups[3].rows[2].cells[4].label !== "IA20") {
+    errors.push(`${locale}: le forfait IA du Bureau privatif+ diverge`);
   }
   if (catalogue.pricing.plans.nomad.features[0] !== expected.nomadPlans) {
     errors.push(`${locale}: les noms des formules Nomade divergent`);

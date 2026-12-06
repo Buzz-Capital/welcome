@@ -13,7 +13,7 @@
     },
     "home": {
       "title": "Welcome! Coworking Strasbourg | Premium offices & work spaces",
-      "description": "Premium coworking in Strasbourg with open space, private offices and a meeting room. Couffignal tram stop, free parking and 24/7 access.",
+      "description": "Premium coworking in Strasbourg with open space, private offices and a meeting room. Couffignal tram stop, free parking and 24/7 access for private offices.",
       "ogTitle": "Coworking in Strasbourg — Welcome Coworking",
       "ogDescription": "Open space, private offices and a meeting room in a bright, welcoming setting in Strasbourg. More than 100 companies hosted since 2017."
     },
@@ -59,13 +59,13 @@
     },
     "comparison": {
       "title": "Coworking plan comparison — Welcome Strasbourg",
-      "description": "Compare four Welcome Coworking plans in Strasbourg: Flex, Flex+, Open Space and Private Office.",
+      "description": "Compare five Welcome Coworking plans in Strasbourg: Flex, Flex+, Open Space, Private Office and Private Office+.",
       "ogTitle": "Compare Welcome Coworking plans",
-      "ogDescription": "Compare pricing, access, workspaces and services across four Welcome Coworking plans in Strasbourg."
+      "ogDescription": "Compare pricing, access, workspaces and services across five Welcome Coworking plans in Strasbourg."
     },
     "faq": {
       "title": "FAQ — Frequently asked questions about Welcome Coworking Strasbourg",
-      "description": "Everything you need to know about Welcome Coworking in Strasbourg: pricing, 24/7 access, private offices, meeting room, parking and booking a visit.",
+      "description": "Everything you need to know about Welcome Coworking in Strasbourg: pricing, access hours by plan, private offices, meeting room, parking and booking a visit.",
       "ogTitle": "FAQ — Welcome Coworking Strasbourg",
       "ogDescription": "Frequently asked questions about Welcome Coworking in Strasbourg: plans, opening hours, services and arranging a visit."
     },
@@ -150,7 +150,7 @@
       {
         "icon": "included",
         "title": "All included*",
-        "text": "ChatGPT Business, printing, meeting room, hot drinks, fresh fruit, discounts"
+        "text": "AI allowance, printing, meeting room, hot drinks, fresh fruit, discounts"
       },
       {
         "icon": "workspace",
@@ -217,7 +217,7 @@
     "imageAlt": "Bright Welcome Coworking open space with wooden tables, black-framed windows and hanging plants",
     "detailsEyebrow": "Every day",
     "detailsTitle": "Everything you need to work well.",
-    "detailsText": "The open space gives you a professional setting at a lower cost. Return to your own dedicated, intimate workspace whenever you like.",
+    "detailsText": "The open space gives you a professional setting at a lower cost. Your dedicated desk is available Monday to Friday, 8 am to 7 pm.",
     "features": [
       {
         "title": "Furniture",
@@ -452,15 +452,15 @@
     "printButton": "Print table as PDF",
     "cseView": "View",
     "cseModalTitle": "Major brand discounts",
-    "chatGptModalTitle": "ChatGPT Business at Welcome! Coworking Strasbourg",
     "priceSuffix": "excl. VAT / desk / month",
     "officePriceSuffix": "excl. VAT / month",
     "swipe": "Swipe to compare plans",
     "plans": [
       { "kicker": "Nomad", "name": "Flex", "price": "€45" },
       { "kicker": "Nomad", "name": "Flex+", "price": "€90" },
-      { "kicker": "Resident", "name": "Open Space", "price": "€250" },
-      { "kicker": "Resident", "name": "Private Office", "price": "From €450" }
+      { "kicker": "Resident", "name": "Open Space", "price": "€150 / €250" },
+      { "kicker": "Resident", "name": "Private Office", "price": "€450" },
+      { "kicker": "Resident", "name": "Private Office+", "price": "€600" }
     ],
     "groups": [
       {
@@ -472,6 +472,7 @@
               { "type": "text", "label": "Full-time" },
               { "type": "text", "label": "Full-time" },
               { "type": "text", "label": "50% or full-time" },
+              { "type": "text", "label": "Full-time" },
               { "type": "text", "label": "Full-time" }
             ]
           },
@@ -481,21 +482,24 @@
               { "type": "excluded" },
               { "type": "excluded" },
               { "type": "included" },
-              { "type": "included" }
-            ]
-          },
-          {
-            "label": "24/7 site access",
-            "cells": [
-              { "type": "text", "label": "Mon–Fri, 8 am–6 pm" },
-              { "type": "text", "label": "Mon–Fri, 8 am–6 pm" },
               { "type": "included" },
               { "type": "included" }
             ]
           },
           {
+            "label": "Site access hours",
+            "cells": [
+              { "type": "text", "label": "Mon–Fri, 8 am–7 pm" },
+              { "type": "text", "label": "Mon–Fri, 8 am–7 pm" },
+              { "type": "text", "label": "Mon–Fri, 8 am–7 pm" },
+              { "type": "text", "label": "24/7" },
+              { "type": "text", "label": "24/7" }
+            ]
+          },
+          {
             "label": "No commitment",
             "cells": [
+              { "type": "included" },
               { "type": "included" },
               { "type": "included" },
               { "type": "included" },
@@ -513,6 +517,7 @@
               { "type": "bookable" },
               { "type": "included" },
               { "type": "included" },
+              { "type": "included" },
               { "type": "included" }
             ]
           },
@@ -522,6 +527,7 @@
               { "type": "bookable" },
               { "type": "bookable" },
               { "type": "included" },
+              { "type": "excluded" },
               { "type": "excluded" }
             ]
           },
@@ -531,6 +537,7 @@
               { "type": "bookable" },
               { "type": "bookable" },
               { "type": "bookable" },
+              { "type": "included" },
               { "type": "included" }
             ]
           },
@@ -540,7 +547,8 @@
               { "type": "bookable" },
               { "type": "text", "label": "5 hours free / month" },
               { "type": "text", "label": "5 or 10 hours free / month" },
-              { "type": "text", "label": "10 hours free / month" }
+              { "type": "text", "label": "10 hours free / month" },
+              { "type": "text", "label": "20 hours free / month" }
             ]
           }
         ]
@@ -554,12 +562,14 @@
               { "type": "included" },
               { "type": "included" },
               { "type": "included" },
+              { "type": "included" },
               { "type": "included" }
             ]
           },
           {
             "label": "Booking calendar",
             "cells": [
+              { "type": "included" },
               { "type": "included" },
               { "type": "included" },
               { "type": "included" },
@@ -572,12 +582,14 @@
               { "type": "included" },
               { "type": "included" },
               { "type": "included" },
+              { "type": "included" },
               { "type": "included" }
             ]
           },
           {
             "label": "Kitchen",
             "cells": [
+              { "type": "included" },
               { "type": "included" },
               { "type": "included" },
               { "type": "included" },
@@ -590,7 +602,8 @@
               { "type": "text", "label": "PRINT1" },
               { "type": "text", "label": "PRINT5" },
               { "type": "text", "label": "PRINT10 or 20" },
-              { "type": "text", "label": "PRINT20" }
+              { "type": "text", "label": "PRINT20" },
+              { "type": "text", "label": "PRINT50" }
             ]
           }
         ]
@@ -604,12 +617,14 @@
               { "type": "text", "label": "Shared" },
               { "type": "text", "label": "Shared" },
               { "type": "text", "label": "Shared" },
+              { "type": "text", "label": "Individual" },
               { "type": "text", "label": "Individual" }
             ]
           },
           {
             "label": "Unlimited coffee/tea",
             "cells": [
+              { "type": "included" },
               { "type": "included" },
               { "type": "included" },
               { "type": "included" },
@@ -622,7 +637,8 @@
               { "type": "excluded" },
               { "type": "excluded" },
               { "type": "text", "label": "IA10" },
-              { "type": "text", "label": "IA10" }
+              { "type": "text", "label": "IA10" },
+              { "type": "text", "label": "IA20" }
             ]
           }
         ]
@@ -635,6 +651,7 @@
             "cells": [
               { "type": "text", "label": "+50€" },
               { "type": "text", "label": "+50€" },
+              { "type": "included" },
               { "type": "included" },
               { "type": "included" }
             ]
@@ -651,7 +668,7 @@
     "status": "Page under construction",
     "titleLead": "Find the plan",
     "titleHighlight": "made for you.",
-    "lead": "Choose the level of flexibility, space and services that fits your work. Four plans, all with the same warm Welcome experience.",
+    "lead": "Choose the level of flexibility, space and services that fits your work. Five plans, all with the same warm Welcome experience.",
     "criteria": "Criteria",
     "tableCaption": "Comparison of Nomad, Open Space and Private Office plans",
     "offers": [
@@ -835,7 +852,6 @@
     "lead": "Whether you visit occasionally or stay all year, we offer straightforward solutions from €45 excl. VAT per month. All our plans are <strong>commitment-free</strong>.",
     "compare": "Compare",
     "learnMore": "Discover",
-    "commitmentNote": "*: subject to conditions",
     "plans": {
       "nomad": {
         "name": "Nomad",
@@ -850,8 +866,8 @@
           "Full-time/part-time",
           "Dedicated desk",
           "Meeting credit included",
-          "ChatGPT Business*",
-          "€250 excl. VAT / month"
+          "AI allowance",
+          "€150 / €250 excl. VAT / month"
         ]
       },
       "privateOffice": {
@@ -862,8 +878,8 @@
           "Full-time",
           "Dedicated desk",
           "Meeting credit included",
-          "ChatGPT Business*",
-          "From €450 excl. VAT / month"
+          "AI allowance",
+          "€450 excl. VAT / month"
         ]
       },
       "meetingRoom": {
@@ -1116,7 +1132,7 @@
       "phone": "+33 6 22 80 55 36",
       "emailLabel": "Email address",
       "hoursLabel": "Opening hours",
-      "hours": "Members: 24/7 | Visits: <strong>by appointment</strong>"
+      "hours": "Flex, Flex+ and Open Space: Mon–Fri, 8 am–7 pm | Private offices: 24/7 | Visits: <strong>by appointment</strong>"
     },
     "form": {
       "title": "Book a visit",

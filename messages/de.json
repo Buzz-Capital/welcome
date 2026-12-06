@@ -13,7 +13,7 @@
     },
     "home": {
       "title": "Welcome! Coworking Straßburg | Premium-Büros & Arbeitsbereiche",
-      "description": "Premium-Coworking in Straßburg mit Open Space, privaten Büros und Besprechungsraum. Tram Couffignal, kostenlose Parkplätze und 24/7-Zugang.",
+      "description": "Premium-Coworking in Straßburg mit Open Space, privaten Büros und Besprechungsraum. Tram Couffignal, kostenlose Parkplätze und 24/7-Zugang für private Büros.",
       "ogTitle": "Coworking in Straßburg — Welcome Coworking",
       "ogDescription": "Open Space, private Büros und Besprechungsraum in einer hellen, einladenden Umgebung in Straßburg. Über 100 Unternehmen seit 2017."
     },
@@ -59,13 +59,13 @@
     },
     "comparison": {
       "title": "Coworking-Angebote im Vergleich — Welcome Straßburg",
-      "description": "Vergleichen Sie vier Angebote von Welcome Coworking in Straßburg: Flex, Flex+, Open Space und privates Büro.",
+      "description": "Vergleichen Sie fünf Angebote von Welcome Coworking in Straßburg: Flex, Flex+, Open Space, privates Büro und privates Büro+.",
       "ogTitle": "Welcome Coworking Angebote vergleichen",
-      "ogDescription": "Vergleichen Sie Preise, Zugang, Arbeitsbereiche und Services der vier Welcome Coworking Angebote in Straßburg."
+      "ogDescription": "Vergleichen Sie Preise, Zugang, Arbeitsbereiche und Services der fünf Welcome Coworking Angebote in Straßburg."
     },
     "faq": {
       "title": "FAQ — Häufige Fragen zu Welcome Coworking Straßburg",
-      "description": "Alle Antworten zu Welcome Coworking in Straßburg: Preise, Zugang rund um die Uhr, private Büros, Besprechungsraum, Parken und Besichtigung.",
+      "description": "Alle Antworten zu Welcome Coworking in Straßburg: Preise, Zugangszeiten je nach Angebot, private Büros, Besprechungsraum, Parken und Besichtigung.",
       "ogTitle": "FAQ — Welcome Coworking Straßburg",
       "ogDescription": "Häufige Fragen zum Coworking bei Welcome in Straßburg: Tarife, Öffnungszeiten, Leistungen und Terminvereinbarung."
     },
@@ -150,7 +150,7 @@
       {
         "icon": "included",
         "title": "Alles inklusive*",
-        "text": "ChatGPT Business, Ausdrucke, Besprechungsraum, Heißgetränke, frisches Obst, Rabatte"
+        "text": "KI-Kontingent, Ausdrucke, Besprechungsraum, Heißgetränke, frisches Obst, Rabatte"
       },
       {
         "icon": "workspace",
@@ -217,7 +217,7 @@
     "imageAlt": "Heller Open Space von Welcome Coworking mit Holztischen, schwarzen Sprossenfenstern und Hängepflanzen",
     "detailsEyebrow": "Im Alltag",
     "detailsTitle": "Alles, was Sie für gutes Arbeiten brauchen.",
-    "detailsText": "Der Open Space bietet Ihnen ein professionelles Umfeld zu geringeren Kosten. Ihr fester, persönlicher Arbeitsplatz steht Ihnen jederzeit zur Verfügung.",
+    "detailsText": "Der Open Space bietet Ihnen ein professionelles Umfeld zu geringeren Kosten. Ihr fester Arbeitsplatz ist montags bis freitags von 8 bis 19 Uhr zugänglich.",
     "features": [
       {
         "title": "Mobiliar",
@@ -467,15 +467,15 @@
     "printButton": "Tabelle als PDF drucken",
     "cseView": "Ansehen",
     "cseModalTitle": "Rabatte bei großen Marken",
-    "chatGptModalTitle": "ChatGPT Business bei Welcome! Coworking Straßburg",
     "priceSuffix": "netto / Arbeitsplatz / Monat",
     "officePriceSuffix": "netto / Monat",
     "swipe": "Wischen Sie, um die Angebote zu vergleichen",
     "plans": [
       { "kicker": "Nomade", "name": "Flex", "price": "45 €" },
       { "kicker": "Nomade", "name": "Flex+", "price": "90 €" },
-      { "kicker": "Resident", "name": "Open Space", "price": "250 €" },
-      { "kicker": "Resident", "name": "Privates Büro", "price": "Ab 450 €" }
+      { "kicker": "Resident", "name": "Open Space", "price": "150 / 250 €" },
+      { "kicker": "Resident", "name": "Privates Büro", "price": "450 €" },
+      { "kicker": "Resident", "name": "Privates Büro+", "price": "600 €" }
     ],
     "groups": [
       {
@@ -487,6 +487,7 @@
               { "type": "text", "label": "Vollzeit" },
               { "type": "text", "label": "Vollzeit" },
               { "type": "text", "label": "50 % oder Vollzeit" },
+              { "type": "text", "label": "Vollzeit" },
               { "type": "text", "label": "Vollzeit" }
             ]
           },
@@ -496,21 +497,24 @@
               { "type": "excluded" },
               { "type": "excluded" },
               { "type": "included" },
-              { "type": "included" }
-            ]
-          },
-          {
-            "label": "Zugang rund um die Uhr",
-            "cells": [
-              { "type": "text", "label": "Mo.–Fr., 8–18 Uhr" },
-              { "type": "text", "label": "Mo.–Fr., 8–18 Uhr" },
               { "type": "included" },
               { "type": "included" }
             ]
           },
           {
+            "label": "Zugangszeiten zum Standort",
+            "cells": [
+              { "type": "text", "label": "Mo.–Fr., 8–19 Uhr" },
+              { "type": "text", "label": "Mo.–Fr., 8–19 Uhr" },
+              { "type": "text", "label": "Mo.–Fr., 8–19 Uhr" },
+              { "type": "text", "label": "24/7" },
+              { "type": "text", "label": "24/7" }
+            ]
+          },
+          {
             "label": "Ohne Bindung",
             "cells": [
+              { "type": "included" },
               { "type": "included" },
               { "type": "included" },
               { "type": "included" },
@@ -528,6 +532,7 @@
               { "type": "bookable" },
               { "type": "included" },
               { "type": "included" },
+              { "type": "included" },
               { "type": "included" }
             ]
           },
@@ -537,6 +542,7 @@
               { "type": "bookable" },
               { "type": "bookable" },
               { "type": "included" },
+              { "type": "excluded" },
               { "type": "excluded" }
             ]
           },
@@ -546,6 +552,7 @@
               { "type": "bookable" },
               { "type": "bookable" },
               { "type": "bookable" },
+              { "type": "included" },
               { "type": "included" }
             ]
           },
@@ -555,7 +562,8 @@
               { "type": "bookable" },
               { "type": "text", "label": "5 Std. / Monat inklusive" },
               { "type": "text", "label": "5 oder 10 Std. / Monat inklusive" },
-              { "type": "text", "label": "10 Std. / Monat inklusive" }
+              { "type": "text", "label": "10 Std. / Monat inklusive" },
+              { "type": "text", "label": "20 Std. / Monat inklusive" }
             ]
           }
         ]
@@ -569,12 +577,14 @@
               { "type": "included" },
               { "type": "included" },
               { "type": "included" },
+              { "type": "included" },
               { "type": "included" }
             ]
           },
           {
             "label": "Buchungskalender",
             "cells": [
+              { "type": "included" },
               { "type": "included" },
               { "type": "included" },
               { "type": "included" },
@@ -587,12 +597,14 @@
               { "type": "included" },
               { "type": "included" },
               { "type": "included" },
+              { "type": "included" },
               { "type": "included" }
             ]
           },
           {
             "label": "Küche",
             "cells": [
+              { "type": "included" },
               { "type": "included" },
               { "type": "included" },
               { "type": "included" },
@@ -605,7 +617,8 @@
               { "type": "text", "label": "PRINT1" },
               { "type": "text", "label": "PRINT5" },
               { "type": "text", "label": "PRINT10 oder 20" },
-              { "type": "text", "label": "PRINT20" }
+              { "type": "text", "label": "PRINT20" },
+              { "type": "text", "label": "PRINT50" }
             ]
           }
         ]
@@ -619,12 +632,14 @@
               { "type": "text", "label": "Gemeinsam" },
               { "type": "text", "label": "Gemeinsam" },
               { "type": "text", "label": "Gemeinsam" },
+              { "type": "text", "label": "Individuell" },
               { "type": "text", "label": "Individuell" }
             ]
           },
           {
             "label": "Kaffee/Tee unbegrenzt",
             "cells": [
+              { "type": "included" },
               { "type": "included" },
               { "type": "included" },
               { "type": "included" },
@@ -637,7 +652,8 @@
               { "type": "excluded" },
               { "type": "excluded" },
               { "type": "text", "label": "IA10" },
-              { "type": "text", "label": "IA10" }
+              { "type": "text", "label": "IA10" },
+              { "type": "text", "label": "IA20" }
             ]
           }
         ]
@@ -650,6 +666,7 @@
             "cells": [
               { "type": "text", "label": "+50€" },
               { "type": "text", "label": "+50€" },
+              { "type": "included" },
               { "type": "included" },
               { "type": "included" }
             ]
@@ -666,7 +683,7 @@
     "status": "Diese Seite wird derzeit erstellt",
     "titleLead": "Finden Sie das Angebot,",
     "titleHighlight": "das zu Ihnen passt.",
-    "lead": "Wählen Sie die Flexibilität, den Raum und die Services, die zu Ihrer Arbeit passen. Vier Angebote mit der gleichen herzlichen Welcome-Atmosphäre.",
+    "lead": "Wählen Sie die Flexibilität, den Raum und die Services, die zu Ihrer Arbeit passen. Fünf Angebote mit der gleichen herzlichen Welcome-Atmosphäre.",
     "criteria": "Kriterien",
     "tableCaption": "Vergleich der Angebote Nomade, Open Space und privates Büro",
     "offers": [
@@ -850,7 +867,6 @@
     "lead": "Ob Sie gelegentlich vorbeikommen oder das ganze Jahr bleiben: Wir bieten einfache Lösungen ab 45 € netto pro Monat. Alle unsere Angebote sind <strong>ohne Bindung</strong>.",
     "compare": "Vergleichen",
     "learnMore": "Entdecken",
-    "commitmentNote": "*: unter Vorbehalt bestimmter Bedingungen",
     "plans": {
       "nomad": {
         "name": "Nomade",
@@ -865,8 +881,8 @@
           "Vollzeit/Teilzeit",
           "Fester Schreibtisch",
           "Meeting-Guthaben inklusive",
-          "ChatGPT Business*",
-          "250 € netto / Monat"
+          "KI-Kontingent",
+          "150 / 250 € netto / Monat"
         ]
       },
       "privateOffice": {
@@ -877,8 +893,8 @@
           "Vollzeit",
           "Fester Schreibtisch",
           "Meeting-Guthaben inklusive",
-          "ChatGPT Business*",
-          "Ab 450 € netto / Monat"
+          "KI-Kontingent",
+          "450 € netto / Monat"
         ]
       },
       "meetingRoom": {
@@ -1134,7 +1150,7 @@
       "phone": "+33 6 22 80 55 36",
       "emailLabel": "E-Mail-Adresse",
       "hoursLabel": "Öffnungszeiten",
-      "hours": "Mitglieder: rund um die Uhr | Besichtigungen: <strong>nach Vereinbarung</strong>"
+      "hours": "Flex, Flex+ und Open Space: Mo.–Fr., 8–19 Uhr | Private Büros: 24/7 | Besichtigungen: <strong>nach Vereinbarung</strong>"
     },
     "form": {
       "title": "Besichtigung buchen",
