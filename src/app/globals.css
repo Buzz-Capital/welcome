@@ -574,6 +574,10 @@ html {
     transform-origin: top left;
   }
 
+  .comparison-grid {
+    grid-template-columns: 240px repeat(5, minmax(0, 1fr)) !important;
+  }
+
   .comparison-print-sheet {
     overflow: visible !important;
     border-radius: 16px !important;

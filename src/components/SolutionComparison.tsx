@@ -402,15 +402,15 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
       </div>
 
       <div className="comparison-print-content hidden lg:block">
-        <div className="comparison-print-sheet max-w-full overflow-hidden rounded-[24px] border border-welcome-black/[0.08] bg-welcome-white shadow-[0_28px_80px_-48px_rgba(11,11,11,0.35)] xl:overflow-visible">
-          <div className="max-w-full overflow-x-auto overscroll-x-contain xl:overflow-visible">
-            <div className="min-w-[1200px]">
-              <div className="comparison-sticky-header grid grid-cols-[240px_repeat(5,minmax(0,1fr))] border-b border-welcome-black/[0.09] bg-welcome-white lg:sticky lg:top-[90px] lg:z-30 lg:shadow-[0_14px_28px_-22px_rgba(11,11,11,0.45)]">
-                <div className="comparison-criteria-header sticky left-0 z-20 flex flex-col items-start justify-between p-6 lg:p-7">
+        <div className="comparison-print-sheet max-w-full overflow-hidden rounded-[24px] border border-welcome-black/[0.08] bg-welcome-white shadow-[0_28px_80px_-48px_rgba(11,11,11,0.35)] lg:overflow-visible">
+          <div className="max-w-full">
+            <div className="w-full">
+              <div className="comparison-grid comparison-sticky-header grid grid-cols-[190px_repeat(5,minmax(0,1fr))] border-b border-welcome-black/[0.09] bg-welcome-white lg:sticky lg:top-[90px] lg:z-30 lg:shadow-[0_14px_28px_-22px_rgba(11,11,11,0.45)] xl:grid-cols-[240px_repeat(5,minmax(0,1fr))]">
+                <div className="comparison-criteria-header sticky left-0 z-20 flex flex-col items-start justify-between p-5 xl:p-7">
                   <Image
                     src={welcomeCoworkingCapsuleNoire}
                     alt="Welcome! Coworking"
-                    className="h-auto w-32 self-center"
+                    className="h-auto w-28 self-center xl:w-32"
                     sizes="128px"
                   />
                   <span className="font-inter text-[13px] font-semibold uppercase tracking-[0.12em] text-welcome-sage">
@@ -422,7 +422,7 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
                     key={plan.name}
                     data-plan-id={PLAN_IDS[index]}
                     data-plan-edge="top"
-                    className={`relative flex min-h-[210px] flex-col items-center border-l border-welcome-black/[0.08] px-4 py-6 text-center transition-colors duration-300 lg:px-5 lg:py-7 ${PLAN_STYLES[index]}`}
+                    className={`relative flex min-h-[210px] flex-col items-center border-l border-welcome-black/[0.08] px-3 py-6 text-center transition-colors duration-300 xl:px-5 xl:py-7 ${PLAN_STYLES[index]}`}
                   >
                     <span
                       className={`inline-flex rounded-full px-3 py-1 font-inter text-[11px] font-semibold uppercase tracking-[0.1em] text-welcome-black ${
@@ -433,10 +433,10 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
                     >
                       {plan.kicker}
                     </span>
-                    <h2 className="mt-4 min-h-14 font-manrope text-[20px] font-bold leading-tight text-welcome-black">
+                    <h2 className="mt-4 min-h-14 font-manrope text-[17px] font-bold leading-tight text-welcome-black xl:text-[20px]">
                       {plan.name}
                     </h2>
-                    <p className="mt-5 font-manrope text-[27px] font-bold leading-none tracking-tight text-welcome-black">
+                    <p className="mt-5 font-manrope text-[21px] font-bold leading-none tracking-tight text-welcome-black xl:text-[27px]">
                       {plan.price}
                     </p>
                     <p className="mt-2 font-inter text-[12px] text-welcome-body/60">
@@ -452,10 +452,10 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
 
               {groups.map((group, groupIndex) => (
                 <section key={group.title} aria-labelledby={`group-${groupIndex}`}>
-                  <div className="grid grid-cols-[240px_repeat(5,minmax(0,1fr))] border-b border-welcome-black/[0.08] bg-welcome-black/[0.025]">
+                  <div className="comparison-grid grid grid-cols-[190px_repeat(5,minmax(0,1fr))] border-b border-welcome-black/[0.08] bg-welcome-black/[0.025] xl:grid-cols-[240px_repeat(5,minmax(0,1fr))]">
                     <h3
                       id={`group-${groupIndex}`}
-                      className="sticky left-0 z-20 col-span-6 bg-welcome-cream px-6 py-3 font-manrope text-[13px] font-bold uppercase tracking-[0.11em] text-welcome-sage lg:px-7"
+                      className="sticky left-0 z-20 col-span-6 bg-welcome-cream px-5 py-3 font-manrope text-[13px] font-bold uppercase tracking-[0.11em] text-welcome-sage xl:px-7"
                     >
                       {group.title}
                     </h3>
@@ -468,12 +468,12 @@ export function SolutionComparison({ contactTitle }: { contactTitle: string }) {
                     return (
                       <div
                         key={row.label}
-                        className={`group grid min-h-[76px] grid-cols-[240px_repeat(5,minmax(0,1fr))] border-b border-welcome-black/[0.07] last:border-b-0 ${
+                        className={`comparison-grid group grid min-h-[76px] grid-cols-[190px_repeat(5,minmax(0,1fr))] border-b border-welcome-black/[0.07] last:border-b-0 xl:grid-cols-[240px_repeat(5,minmax(0,1fr))] ${
                           isCse ? "comparison-cse-row" : ""
                         }`}
                       >
                         <div
-                          className={`comparison-criteria-cell sticky left-0 z-10 flex items-center gap-3 px-6 py-4 transition-colors lg:px-7 ${
+                          className={`comparison-criteria-cell sticky left-0 z-10 flex items-center gap-3 px-5 py-4 transition-colors xl:px-7 ${
                             isCse ? "comparison-cse-cell" : ""
                           }`}
                         >
